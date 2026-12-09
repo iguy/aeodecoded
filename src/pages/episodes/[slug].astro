@@ -73,6 +73,17 @@ const schema = {
 <Base title={ep.title} description={ep.citable} schema={schema} currentPath="/episodes/">
   <article>
     <header class="episode-head">
+      {ep.image && (
+        <img
+          class="episode-art"
+          src={ep.image}
+          alt={`Episode artwork for ${ep.title}`}
+          width="1400"
+          height="1400"
+          loading="eager"
+          decoding="async"
+        />
+      )}
       <div class="record-line">
         {ep.id && <span class="field field--blue">{ep.id}</span>}
         <span class="field">{ep.dateLabel}</span>
