@@ -281,6 +281,20 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 
 .notes img { max-width: 100%; height: auto; }
 
+.notes table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.notes :is(th, td) {
+  border: 1px solid currentColor;
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
 .transcript-block {
   position: relative;
   margin-top: 2.2rem;
