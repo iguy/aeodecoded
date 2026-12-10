@@ -440,3 +440,13 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .lyrics summary { cursor: pointer; font-weight: 600; color: var(--blue); }
 .lyrics-section { margin-top: 1rem; }
 .lyrics-section p { margin: 0.25rem 0; }
+
+.notes .episode-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 0 1.25rem;
+  border-radius: 4px;
+}
