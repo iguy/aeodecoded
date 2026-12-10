@@ -1,0 +1,110 @@
+<iframe width="100%" height="180" frameborder="no" scrolling="no" seamless="" src="https://share.transistor.fm/e/b3d470f2"></iframe>
+
+<p>Welcome to the companion page for <strong>Episode 3.6 — Don't Trust the Score: PageSpeed, Page Audits and What Really Ranks</strong>, part of Season 3 of the AEO Decoded podcast.</p>
+
+<p>A site that failed Core Web Vitals still held 831 top-3 keywords. This episode looks at what Google actually says about page speed, why the PageSpeed Insights number misleads, and the on-page basics worth your hour instead. It's the companion to 3.3, The 15 Web Standards Every Website Should Meet.</p>
+
+<h2>Key takeaway</h2>
+
+<p>The PageSpeed score is a diagnostic tool, not a report card. Measure what your visitors experience, not what a simulator guesses — and spend your hour on titles, descriptions, headings and answering the question.</p>
+
+<h2>This week's actions</h2>
+
+<ul>
+<li>Check the real-user section in PageSpeed Insights, not the big number.</li>
+<li>Find and fix the biggest file in your Chrome DevTools network waterfall.</li>
+<li>Check the title, meta description and H1 on your top five pages.</li>
+<li>Compare one competitor page that outranks you, and write down what it does that yours doesn't.</li>
+</ul>
+
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/page-experience" rel="noopener">Google Search Central: Understanding page experience</a></li>
+<li><a href="https://developers.google.com/search/docs/appearance/core-web-vitals" rel="noopener">Google Search Central: Core Web Vitals and Google search results</a></li>
+<li>Edward Sturm — don't trust PageSpeed Insights; Matt Diamante — PageAudit extension and the H1 mistake</li>
+</ul>
+
+<p><strong>Next episode:</strong> 3.7 — Local Trust Signals: Reviews, Services and the Review-Gating Trap</p>
+
+<h2>Full episode transcript</h2>
+
+<p>Welcome back to AEO Decoded. This is episode three point six, and today I want to talk about a number. A number that has cost web developers, business owners and agencies a ridiculous amount of time and money. And caused more fuss than a wet bank holiday in Belfast. The PageSpeed score.</p>
+
+<p>You know the one. You run your site through Google's PageSpeed Insights, and you get a big circle with a number in it. Green is good. Orange is worrying. Red feels like failure. And then someone, maybe a client, maybe an agency trying to sell you something, says, "Your score is forty-two. That's why you're not ranking."</p>
+
+<p>Today's episode is about why that sentence is usually wrong. And what to look at instead.</p>
+
+<p>If you listened to episode three point three, on the fifteen web standards every website should meet, this is the companion to it. That episode was about what a good site needs. This one is about how to tell whether it actually has it, without getting fooled by the wrong number.</p>
+
+<p>Let's start with a story.</p>
+
+<p>Part one. Eight hundred and thirty-one keywords.</p>
+
+<p>Edward Sturm shared an example I love. A web development shop. Their site failed Core Web Vitals, which are the speed and stability measurements Google uses. Failed. And at the same time, that site ranked in the top three on Google for eight hundred and thirty-one keywords.</p>
+
+<p>How does that happen? Because speed is one signal among many. It matters, but it doesn't outrank relevance.</p>
+
+<p>And you don't have to take a short video's word for it. Google's own documentation is pretty clear. Google says Core Web Vitals are used by its ranking systems. It also says it recommends good Core Web Vitals, for search and for users. But then it adds something people skip right past. Trying to get a perfect score just for SEO reasons, Google says, may not be the best use of your time.</p>
+
+<p>That's Google telling you, in writing, to stop chasing a hundred.</p>
+
+<p>Google has also said that pages with a weaker page experience can still rank well if their content is the most relevant. So a slow page with the best answer can beat a fast page with a mediocre one.</p>
+
+<p>So the principle for part one: speed is a tiebreaker, not a trump card. If two pages are equally good answers, the better experience can help. But no score will rescue a page that doesn't answer the question.</p>
+
+<p>Part two. Why the score itself misleads you.</p>
+
+<p>Here's something most people don't realize about PageSpeed Insights. That big number at the top comes from a lab test. A simulated device, on a simulated connection, loading your page once. It's useful for diagnosing problems. But it isn't what your visitors actually experienced.</p>
+
+<p>What Google uses for ranking is field data. Measurements from real people, on real devices, visiting real pages. In PageSpeed Insights, that's the section that talks about what your real users are experiencing, when there's enough traffic for Google to report it. And the two can disagree completely. A page can score forty in the lab and pass Core Web Vitals in the field. Or the other way round.</p>
+
+<p>The lab score also jumps around. Run the same page three times and you can get three different numbers. If your agency report is built on a single run, it's built on sand.</p>
+
+<p>Edward's advice was to treat the PageSpeed score as a rough hint, and to test the way that matters. Two ways.</p>
+
+<p>First, have real people in different places load your site. A friend on their phone in another state. A client on rural internet. Ask them, does it feel slow? Where does it hang?</p>
+
+<p>Second, open Chrome's developer tools and look at the network waterfall. Right-click on your page, choose Inspect, click the Network tab, and reload. You'll see every file your page loads, in order, and how long each one takes. That's where you find the real problem. A five-megabyte hero image. A chat widget loading eleven scripts. A font file from three different places. You can't fix a score. You can fix a file.</p>
+
+<p>So the principle for part two: measure what your visitors experience, not what a simulator guesses.</p>
+
+<p>Part three. The basics that actually move the needle.</p>
+
+<p>If you're going to spend an hour on your site this week, here's where I'd spend it, and none of it is chasing the circle.</p>
+
+<p>Start with the on-page basics. There are free Chrome extensions that show them in a click. Matt Diamante recommends one called PageAudit. You click it on any page, yours or a competitor's, and it shows you the title, the meta description, the URL, the word count, the images, the links, and the heading structure. There are plenty of others that do the same job. The tool doesn't matter. Looking matters.</p>
+
+<p>Here's what to check.</p>
+
+<p>Your title. Does it say what the page is about, in the words a customer would use? Not your company slogan. The thing they'd type, or ask.</p>
+
+<p>Your meta description. Is there one? Does it give a reason to click? Answer engines and search results both lean on these to understand and preview a page.</p>
+
+<p>Your headings. And this is where Matt made a point he called the H-one mistake. Open the heading view and check your page has one clear H-one, the main headline, and that it actually contains the topic you want to be found for. You'd be amazed how many sites have the H-one set to "Welcome," or their logo, or nothing at all.</p>
+
+<p>Now, a fair caveat. Google has said for years that having more than one H-one on a page won't break anything. So this isn't a penalty you're avoiding. It's clarity. One clear main heading that names the topic helps readers, helps search engines, and helps answer engines work out what the page is for. That's the AEO angle. When an AI system is pulling a passage to answer a question, a clean heading structure tells it where the answer starts and what it's about.</p>
+
+<p>And finally, look at your competitors the same way. Run the extension on the page that outranks you. Compare their title, their headings, their word count. Nine times out of ten, the gap between you and them isn't speed. It's that their page answers the question more directly.</p>
+
+<p>So, let me bring it together.</p>
+
+<p>The PageSpeed score is a diagnostic tool, not a report card. Google uses Core Web Vitals, but it also tells you not to chase a perfect score. Real users and real waterfalls tell you more than a lab number. And the basics, a clear title, a useful description, one strong heading, and a page that answers the question, will usually do more for you than shaving a second off your load time.</p>
+
+<p>Here's what I'd do this week.</p>
+
+<p>One. Open PageSpeed Insights for your most important page, and look at the real-user section, not the big number. If it says you're passing, stop worrying about the score.</p>
+
+<p>Two. Open Chrome's network waterfall on that same page and find the single biggest file. Make that one thing smaller or load it later.</p>
+
+<p>Three. Install a free on-page extension, and check your top five pages for a clear title, a meta description, and one H-one that names the topic.</p>
+
+<p>Four. Run the same check on the competitor who outranks you. Write down the one thing their page does that yours doesn't.</p>
+
+<p>And if someone tries to sell you a project to get your score from forty-two to ninety-five, ask them one question. What will that do for my rankings, and how will we measure it? If the only answer is the score, you've got your answer.</p>
+
+<p>That's it for this episode. Sources and links are in the show notes, and at aeodecoded dot A I.</p>
+
+<p>Next week, we're heading local. Reviews, services, and one reviews mistake that can wipe out years of work overnight.</p>
+
+<p>I'm Gary Crossey. Thanks for listening to AEO Decoded.</p>
