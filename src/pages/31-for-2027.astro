@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import { getShow } from '../lib/episodes.js';
+import { SITE } from '../config.js';
+import days from '../data/31-for-2027.json';
+
+// Panels switch from "coming" to a live player automatically: an episode
+// counts as out once it appears in the Transistor feed at build time.
+const show = await getShow();
+const live = new Set(show.episodes.map((e) => e.slug));
+
+const PARTS = [
+  { id: 1, name: 'Know where you stand', blurb: 'Check what AI says about you, and measure it.' },
+  { id: 2, name: 'Answer real questions', blurb: 'Find the questions customers ask and answer them clearly.' },
+  { id: 3, name: 'Be easy to understand', blurb: 'Pages, profiles and facts machines and people can read.' },
+  { id: 4, name: 'Earn real trust', blurb: 'Reviews, mentions, real people and honest signals.' },
+  { id: 5, name: 'Show up beyond your website', blurb: 'Reddit, Instagram, YouTube, and content that lasts.' },
+];
+
+const fmt = (iso) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+const description =
+  '31 for 2027: a daily AEO Decoded series for January 2027. 31 short episodes, one idea and one action each, on getting your business found and recommended by Google, ChatGPT, Perplexity and other answer engines.';
+
+const url = new URL('/31-for-2027/', SITE.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'PodcastSeason',
+      '@id': url + '#season',
+      name: '31 for 2027 (AEO Decoded Season 4)',
+      seasonNumber: 4,
+      numberOfEpisodes: 31,
+      startDate: '2027-01-01',
+      endDate: '2027-01-31',
+      description,
+      url,
+      partOfSeries: { '@type': 'PodcastSeries', name: SITE.title, url: SITE.url },
+      author: { '@type': 'Person', name: SITE.author },
+    },
+    {
+      '@type': 'ItemList',
+      name: '31 for 2027: daily AEO checklist',
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      numberOfItems: days.length,
+      itemListElement: days.map((d) => ({
+        '@type': 'ListItem',
+        position: d.n,
+        name: `Day ${d.n}: ${d.title}`,
+        description: d.action,
+        url: live.has(d.slug) ? new URL(`/episodes/${d.slug}/`, SITE.url).href : `${url}#day-${d.n}`,
+      })),
+    },
+  ],
+};
+---
+
+<Base title="31 for 2027: Daily AEO Checklist" description={description} schema={schema} currentPath="/31-for-2027/">
+  <header class="episode-head board-head">
+    <p class="field field--blue">Season 4 · January 1–31, 2027</p>
+    <h1>31 for 2027</h1>
+    <p class="citable">
+      <mark>31 for 2027 is a daily AEO Decoded series: 31 short episodes in January, each with one idea and one action
+      to help your business get found and recommended by Google, ChatGPT, Perplexity and other answer engines.</mark>
+    </p>
+    <p class="board-sub">A new episode every morning at 6 AM Eastern. Each one runs a few minutes. Use this page as your
+      quick-reference board: every day's idea and action on one screen, with the player in each panel as it goes live.</p>
+    <a class="button" href="/#listen">Follow so you don't miss a day</a>
+  </header>
+
+  <nav class="board-filter" aria-label="Filter by part">
+    <button type="button" data-part="all" aria-pressed="true">All 31</button>
+    {PARTS.map((p) => (
+      <button type="button" data-part={p.id} aria-pressed="false">{p.id}. {p.name}</button>
+    ))}
+  </nav>
+
+  <ol class="board" id="board">
+    {days.map((d) => {
+      const isLive = live.has(d.slug);
+      const part = PARTS[d.part - 1];
+      return (
+        <li class={`panel part-${d.part}${isLive ? ' is-live' : ''}`} id={`day-${d.n}`} data-part={d.part}>
+          <div class="panel-top">
+            <span class="panel-day">Day {d.n}</span>
+            <span class="panel-date">{fmt(d.date)} · Ep 4.{d.n}</span>
+          </div>
+          <h2 class="panel-title">{d.title}</h2>
+          <p class="panel-idea">{d.idea}</p>
+          <p class="panel-action"><strong>Do this:</strong> {d.action}</p>
+          {isLive ? (
+            <>
+              <iframe
+                class="panel-player"
+                title={`Listen: ${d.epTitle}`}
+                src={`https://share.transistor.fm/e/${d.share}`}
+                width="100%"
+                height="180"
+                loading="lazy"
+                frameborder="no"
+                scrolling="no"
+                seamless
+              ></iframe>
+              <a class="panel-link" href={`/episodes/${d.slug}/`}>Notes, sources &amp; transcript →</a>
+            </>
+          ) : (
+            <p class="panel-soon">Out {fmt(d.date)}, 6 AM ET</p>
+          )}
+          <span class="panel-part">{part.name}</span>
+        </li>
+      );
+    })}
+  </ol>
+
+  <section class="prose board-parts">
+    <h2>The month in five parts</h2>
+    <ol>
+      {PARTS.map((p) => (
+        <li><strong>{p.name}.</strong> {p.blurb} Days {days.filter((d) => d.part === p.id).map((d) => d.n).join(', ')}.</li>
+      ))}
+    </ol>
+    <p>
+      The one idea underneath all 31: answer engines are trying to work out what a good neighbour would tell you.
+      Who's real, who's helpful, who knows their stuff, and who people trust. Be that business, clearly and
+      consistently, and you're doing AEO.
+    </p>
+    <p>New to the show? Start with <a href="/episodes/">the AEO Decoded episode archive</a>, or read how
+      <a href="/season-3/">Season 3</a> went back to basics.</p>
+    <p>— {SITE.author}</p>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll('.board-filter button');
+  const panels = document.querySelectorAll('#board .panel');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const part = b.dataset.part;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      panels.forEach((p) => {
+        p.hidden = part !== 'all' && p.dataset.part !== part;
+      });
+    })
+  );
+</script>

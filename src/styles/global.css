@@ -450,3 +450,36 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   margin: 0 0 1.25rem;
   border-radius: 4px;
 }
+
+/* 31 for 2027 quick-reference board */
+.board-head { max-width: 62ch; }
+.board-sub { color: var(--muted); margin: 0.75rem 0 1.25rem; }
+.board-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 1.25rem; }
+.board-filter button {
+  font: 500 0.8rem var(--mono); padding: 0.45rem 0.8rem; border: 1.5px solid var(--ink);
+  background: var(--card); color: var(--ink); border-radius: 999px; cursor: pointer;
+}
+.board-filter button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.board {
+  list-style: none; padding: 0; margin: 0 0 3rem;
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+}
+.panel {
+  position: relative; display: flex; flex-direction: column; gap: 0.5rem;
+  background: var(--card); border: 1.5px solid var(--line); border-top: 6px solid var(--part, var(--blue));
+  border-radius: 10px; padding: 1rem 1rem 2.2rem;
+}
+.panel[hidden] { display: none; }
+.panel.part-1 { --part: #1c2eb8; } .panel.part-2 { --part: #b4371f; } .panel.part-3 { --part: #2f6f4e; }
+.panel.part-4 { --part: #8a5a00; } .panel.part-5 { --part: #5b3a8c; }
+.panel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.panel-day { font: 800 1.35rem var(--display); color: var(--part); }
+.panel-date { font: 500 0.75rem var(--mono); color: var(--muted); }
+.panel-title { font: 800 1.1rem/1.25 var(--display); margin: 0; }
+.panel-idea { margin: 0; font-size: 0.95rem; }
+.panel-action { margin: 0; font-size: 0.9rem; background: color-mix(in srgb, var(--marker) 35%, transparent); padding: 0.5rem 0.6rem; border-radius: 6px; }
+.panel-player { border: 0; margin-top: 0.25rem; }
+.panel-link { font: 500 0.85rem var(--mono); }
+.panel-soon { margin: 0.25rem 0 0; font: 500 0.8rem var(--mono); color: var(--muted); }
+.panel-part { position: absolute; left: 1rem; bottom: 0.7rem; font: 500 0.7rem var(--mono); color: var(--part); text-transform: uppercase; letter-spacing: 0.04em; }
+.board-parts { margin-bottom: 3rem; }
