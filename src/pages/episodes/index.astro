@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import EpisodeLedger from '../../components/EpisodeLedger.astro';
-import { getSeasons } from '../../lib/episodes.js';
+import UpcomingLedger from '../../components/UpcomingLedger.astro';
+import { getSeasons, getShow } from '../../lib/episodes.js';
 import { SITE } from '../../config.js';
 
 const seasons = await getSeasons();
+const show = await getShow();
 const count = seasons.reduce((n, s) => n + s.episodes.length, 0);
 ---
 
@@ -22,6 +24,11 @@ const count = seasons.reduce((n, s) => n + s.episodes.length, 0);
       Season 3 puts those fundamentals to work on real sites: principles and
       tested results, measured in public.</mark>
     </p>
+  </section>
+
+  <section class="season-block">
+    <span class="field">Coming up</span>
+    <UpcomingLedger published={show.episodes} />
   </section>
 
   {seasons.map((s) => (

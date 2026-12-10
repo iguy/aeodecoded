@@ -1,0 +1,32 @@
+---
+// Upcoming episodes from src/data/upcoming.json. An entry drops off this list
+// automatically once an episode with the same title is in the Transistor feed
+// (i.e. after it publishes and the site rebuilds).
+import upcoming from '../data/upcoming.json';
+const { published = [] } = Astro.props;
+const live = new Set(published.map((e) => e.title));
+const items = upcoming.filter((u) => !live.has(u.title));
+const fmt = (iso) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+{items.length > 0 && (
+  <ul class="ledger ledger--upcoming">
+    {items.map((u) => (
+      <li>
+        {u.href ? (
+          <a href={u.href}>
+            <span class="ep-id">{u.id}</span>
+            <span class="ep-title">{u.title}</span>
+            <span class="ep-meta">{u.note ?? `Out ${fmt(u.date)}`}</span>
+          </a>
+        ) : (
+          <div class="ledger-row" aria-disabled="true">
+            <span class="ep-id">{u.id}</span>
+            <span class="ep-title">{u.title}</span>
+            <span class="ep-meta">{u.note ? `${u.note} · ` : ''}Out {fmt(u.date)}</span>
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import EpisodeLedger from '../components/EpisodeLedger.astro';
+import UpcomingLedger from '../components/UpcomingLedger.astro';
 import { getShow } from '../lib/episodes.js';
 import { SITE, PLATFORMS } from '../config.js';
 
@@ -50,6 +51,11 @@ const schema = {
     )}
     <p><a href="/season-3/">How Season 3 goes deeper on each topic →</a></p>
   </aside>
+
+  <section class="season-block">
+    <span class="field">Coming up</span>
+    <UpcomingLedger published={show.episodes} />
+  </section>
 
   <section class="season-block">
     <span class="field">Latest episodes</span>

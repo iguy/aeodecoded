@@ -1,0 +1,7 @@
+[
+  { "season": 3, "id": "S3:E5", "title": "3.5 Is Reddit the New Search Engine?", "date": "2026-12-14" },
+  { "season": 3, "id": "S3:E6", "title": "3.6 Don't Trust the Score: PageSpeed, Page Audits and What Really Ranks", "date": "2026-12-19" },
+  { "season": 3, "id": "S3:E7", "title": "3.7 Local Trust Signals: Reviews, Services and the Review-Gating Trap", "date": "2026-12-26" },
+  { "season": 3, "id": "S3:E8", "title": "3.8 SEO vs AEO vs GEO: Why Clicks Are Falling and What Still Works", "date": "2026-12-31", "note": "Season 3 finale" },
+  { "season": 4, "id": "S4", "title": "Season 4: 31 for 2027, a short episode every day in January", "date": "2027-01-01", "href": "/31-for-2027/", "note": "Daily, Jan 1–31" }
+]

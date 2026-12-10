@@ -483,3 +483,12 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .panel-soon { margin: 0.25rem 0 0; font: 500 0.8rem var(--mono); color: var(--muted); }
 .panel-part { position: absolute; left: 1rem; bottom: 0.7rem; font: 500 0.7rem var(--mono); color: var(--part); text-transform: uppercase; letter-spacing: 0.04em; }
 .board-parts { margin-bottom: 3rem; }
+
+/* upcoming (not yet published) episodes: dulled, not linked */
+.ledger--upcoming { border-top-style: dashed; }
+.ledger--upcoming .ledger-row {
+  display: grid; grid-template-columns: 6.5rem 1fr auto; gap: 1rem; align-items: baseline;
+  padding: 0.95rem 0.25rem; opacity: 0.5; cursor: default;
+}
+.ledger--upcoming .ledger-row .ep-id { color: var(--muted); }
+@media (max-width: 640px) { .ledger--upcoming .ledger-row { grid-template-columns: 1fr; gap: 0.15rem; } }
