@@ -1,0 +1,51 @@
+<iframe width="100%" height="180" frameborder="no" scrolling="no" seamless="" src="https://share.transistor.fm/e/6775b569"></iframe>
+
+<p>Companion page for <strong>Episode 4.14 Track All AI Traffic in GA4</strong>, day 14 of <em>31 for 2027</em>, AEO Decoded's daily January series. One idea, one action, a few minutes.</p>
+
+<h2>Key takeaway</h2>
+
+<p>Day 14. One GA4 filter to see visits from ChatGPT, Perplexity, Gemini, Claude, Copilot and more.</p>
+
+<h2>Today's action</h2>
+
+<p>In GA4 Traffic acquisition, add a Session source filter, matches regex: chatgpt|openai|perplexity|gemini|bard|claude|anthropic|copilot|bing\.com/chat|you\.com|meta\.ai|deepseek</p>
+
+<h2>The regex</h2>
+
+<pre><code>chatgpt|openai|perplexity|gemini|bard|claude|anthropic|copilot|bing\.com/chat|you\.com|meta\.ai|deepseek</code></pre>
+
+<p>GA4 › Reports › Acquisition › Traffic acquisition › Add filter › Session source › matches regex.</p>
+
+<h2>Sources</h2>
+
+<ul>
+<li>Matt Diamante: track ChatGPT traffic in GA4</li>
+</ul>
+
+<h2>Full episode transcript</h2>
+
+<p>This is AEO Decoded, day fourteen of thirty-one for 2027. One idea, one action, a few minutes. Today: track all your AI traffic in Google Analytics.</p>
+
+<p>Here's a question most business owners can't answer yet. How many people visited your website this month because an AI sent them there?</p>
+
+<p>The good news is, Google Analytics 4 can tell you, at least in part. When someone clicks a link in ChatGPT, Perplexity, Gemini, Copilot or Claude, the visit often arrives with that tool's name attached as the source. You just have to look for it.</p>
+
+<p>Matt Diamante showed the quick version for ChatGPT. In G-A-4, go to Reports, then Acquisition, then Traffic acquisition. Add a filter for Session source, choose "contains," and type chatgpt. Apply it, and there are your ChatGPT visits.</p>
+
+<p>But there's more than one AI now, so let's catch them all at once. Instead of "contains," choose "matches regex." Regex is just a way of searching for several words at once. Then paste in a list of AI tool names separated by a straight line, the pipe symbol. Chatgpt. Openai. Perplexity. Gemini. Claude. Copilot. And any others you care about. The exact pattern is in the show notes, ready to copy.</p>
+
+<p>Apply that, and you'll see every visit from those AI tools in one view. Which tool sends the most people. Which pages they land on. And, importantly, whether they stick around, get in touch or buy.</p>
+
+<p>If you want this permanently, rather than filtering every time, you can set up a custom channel group in the Admin settings, under Data display, with a channel called "AI" that uses the same pattern. Then AI shows up as its own line in your reports, right next to Organic Search and Direct.</p>
+
+<p>Two honest caveats. First, not every AI visit is labelled. Some apps don't pass along where the visitor came from, so those visits show up as Direct. Your real AI number is probably higher than what you see. Second, the numbers may be small right now. That's fine. You're setting a baseline, so you can see it grow.</p>
+
+<p>It's like putting a counter on the front door. You can't improve what you're not counting.</p>
+
+<p>Here's your action for today. Open G-A-4, go to Traffic acquisition, add the regex filter from the show notes, and set the date range to the last three months. Write down your AI visits per month and which page gets the most. That's your starting number for 2027.</p>
+
+<p>That's day fourteen. Tomorrow: the new pattern of clicks and impressions, and how to read it.</p>
+
+<p>If these are helping, a rating or sharing one with a friend makes a big difference. Notes, and that regex, are at aeodecoded dot A I.</p>
+
+<p>I'm Gary Crossey. See you tomorrow.</p>
