@@ -3,9 +3,11 @@
 // automatically once an episode with the same title is in the Transistor feed
 // (i.e. after it publishes and the site rebuilds).
 import upcoming from '../data/upcoming.json';
-const { published = [] } = Astro.props;
+const { published = [], season = null } = Astro.props;
 const live = new Set(published.map((e) => e.title));
-const items = upcoming.filter((u) => !live.has(u.title));
+const filtered = upcoming.filter((u) => !live.has(u.title) && (season === null || u.season === season));
+// Inside a season block, match the archive order (newest first).
+const items = season === null ? filtered : [...filtered].reverse();
 const fmt = (iso) =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---

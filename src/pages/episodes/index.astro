@@ -8,6 +8,14 @@ import { SITE } from '../../config.js';
 const seasons = await getSeasons();
 const show = await getShow();
 const count = seasons.reduce((n, s) => n + s.episodes.length, 0);
+import upcoming from '../../data/upcoming.json';
+// Upcoming episodes sit inside their own season's section; a season with only
+// upcoming entries (e.g. Season 4) gets its own section above the rest.
+const live = new Set(show.episodes.map((e) => e.title));
+const pending = (n) => upcoming.filter((u) => u.season === n && !live.has(u.title)).length;
+const futureSeasons = [...new Set(upcoming.map((u) => u.season))]
+  .filter((n) => !seasons.some((s) => s.season === n) && pending(n) > 0)
+  .sort((a, b) => b - a);
 ---
 
 <Base
@@ -26,14 +34,17 @@ const count = seasons.reduce((n, s) => n + s.episodes.length, 0);
     </p>
   </section>
 
-  <section class="season-block">
-    <span class="field">Coming up</span>
-    <UpcomingLedger published={show.episodes} />
-  </section>
+  {futureSeasons.map((n) => (
+    <section class="season-block">
+      <span class="field">Season {n} // Coming up</span>
+      <UpcomingLedger published={show.episodes} season={n} />
+    </section>
+  ))}
 
   {seasons.map((s) => (
     <section class="season-block">
-      <span class="field">{s.label} // {s.episodes.length} episodes</span>
+      <span class="field">{s.label} // {s.episodes.length} episodes{pending(s.season) > 0 ? ` · ${pending(s.season)} coming up` : ''}</span>
+      {pending(s.season) > 0 && <UpcomingLedger published={show.episodes} season={s.season} />}
       <EpisodeLedger episodes={s.episodes} />
     </section>
   ))}
