@@ -1,0 +1,45 @@
+# The site reads the Transistor feed only at build time. This compares the feed
+# with the live episodes page and, if the counts differ, pushes an empty commit
+# so Cloudflare rebuilds. Running it by hand (Actions > Run workflow) or editing
+# this file always rebuilds.
+name: Rebuild on new episode
+
+on:
+  schedule:
+    # UTC. Eastern standard time: 6:17 AM, 12:17 PM, 7:17 PM (one hour later in summer).
+    - cron: '17 11 * * *'
+    - cron: '17 17 * * *'
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rebuild-on-new-episode.yml']
+
+permissions:
+  contents: write
+
+concurrency: rebuild-on-new-episode
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rebuild if the feed and the site differ
+        env:
+          FORCE: ${{ github.event_name != 'schedule' }}
+        run: |
+          set -euo pipefail
+          feed=$(curl -fsSL --retry 3 https://feeds.transistor.fm/aeo-decoded | grep -o '<item>' | wc -l)
+          site=$(curl -fsSL --retry 3 https://aeodecoded.ai/episodes/ | grep -oE 'Archive // [0-9]+' | grep -oE '[0-9]+')
+          echo "Feed: $feed episodes. Site: $site episodes."
+          if [ "$feed" = "$site" ] && [ "$FORCE" != "true" ]; then
+            echo "Site is current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Rebuild: feed has $feed episodes, site had $site"
+          git push origin HEAD:main
