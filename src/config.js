@@ -17,7 +17,7 @@ export const SITE = {
     'AEO Decoded is a podcast that documents, tests, and proves how websites earn citations from AI answer engines like ChatGPT, Perplexity, and Gemini. Hosted by Gary Crossey.',
   author: 'Gary Crossey',
   studioName: 'Irishguy Design Studio',
-  studioUrl: 'https://www.irishguydesign.studio/',
+  studioUrl: 'https://irishguydesign.studio/',
 };
 
 // Exclude these seasons from the site. Season 3 is live as of Oct 2026.

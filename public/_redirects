@@ -11,6 +11,9 @@
 /podcast-episodes-and-show-notes/episode-3-1-building-your-aeo-tech-stack/ /season-3/ 301
 /podcast-episodes-and-show-notes/* /episodes/ 301
 
+# Common sitemap address
+/sitemap.xml /sitemap-index.xml 301
+
 # Old pages
 /contact/ /about/ 301
 /blog/ /episodes/ 301

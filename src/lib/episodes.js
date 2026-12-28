@@ -117,6 +117,7 @@ function normalizeItem(item) {
     descriptionHtml,
     // The one-sentence, extractable answer for the top of the page.
     citable: firstSentence(text(item['itunes:subtitle']) || plain),
+    metaDescription: describe(text(item['itunes:subtitle']) || plain),
     image: item['itunes:image']?.['@_href'] || null,
     guid: text(item.guid?.['#text'] ?? item.guid) || title,
     link: text(item.link) || null,
@@ -154,6 +155,14 @@ function firstSentence(s) {
   const match = s.match(/^.*?[.!?](?=\s|$)/);
   const sentence = match ? match[0] : s;
   return sentence.length > 220 ? sentence.slice(0, 217).trimEnd() + '…' : sentence;
+}
+
+// Search description: skip a "Welcome back" opener and use the sentence after it.
+function describe(s) {
+  const first = firstSentence(s);
+  if (first.length >= 70 || first.length === s.length) return first;
+  const rest = firstSentence(s.slice(first.length).trim());
+  return /welcome/i.test(first) ? rest || first : `${first} ${rest}`.trim();
 }
 
 function parseDuration(v) {
