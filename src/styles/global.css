@@ -492,3 +492,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 }
 .ledger--upcoming .ledger-row .ep-id { color: var(--muted); }
 @media (max-width: 640px) { .ledger--upcoming .ledger-row { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+/* No widow words: balance headings, keep the last line of a paragraph from ending on one word */
+.prose h2 { text-wrap: balance; }
+.prose p { text-wrap: pretty; }

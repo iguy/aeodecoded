@@ -14,7 +14,11 @@ const {
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const pageTitle =
-  title === SITE.title ? `${SITE.title} — ${SITE.tagline}` : `${title} — ${SITE.title}`;
+  title === SITE.title
+    ? `${SITE.title} — ${SITE.tagline}`
+    : title.length > 50
+      ? title // long episode titles: keep the words that matter, drop the suffix
+      : `${title} — ${SITE.title}`;
 ---
 
 <!doctype html>

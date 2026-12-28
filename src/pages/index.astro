@@ -9,17 +9,48 @@ const show = await getShow();
 const latest = show.episodes.slice(0, 6);
 const s3Latest = show.episodes.find((ep) => ep.season === 3);
 
-const schema = {
-  '@context': 'https://schema.org',
+// Questions people type into Google to find AEO podcasts (Search Console, Dec 2026)
+const faqs = [
+  {
+    q: 'What is a good AEO podcast to listen to?',
+    a: `AEO Decoded is a podcast made only about Answer Engine Optimization, with ${show.episodes.length} episodes so far. New listeners can start with Episode 1.1, "From SEO to AEO." Listeners who already know the basics can start with Season 3, where the methods are tested on real sites.`,
+  },
+  {
+    q: 'How does AEO work for podcasts?',
+    a: 'AEO for podcasts means giving AI assistants text they can read and quote, because most of them work from words on a page, not audio. Give every episode its own page with a one-sentence summary, a full transcript, clear headings, and PodcastEpisode schema.',
+  },
+  {
+    q: 'Who hosts AEO Decoded?',
+    a: 'Gary Crossey hosts AEO Decoded. Gary is the founder of Irishguy Design Studio in Asheville, North Carolina, and tests the methods from the show on his own websites.',
+  },
+];
+
+const series = {
   '@type': 'PodcastSeries',
+  '@id': `${SITE.url}/#podcast`,
   name: SITE.title,
   description: SITE.description,
   url: SITE.url,
   image: show.image ?? undefined,
   webFeed: 'https://feeds.transistor.fm/aeo-decoded',
-  author: { '@type': 'Person', name: SITE.author },
-  publisher: { '@type': 'Organization', name: SITE.studioName, url: SITE.studioUrl },
+  author: { '@type': 'Person', '@id': `${SITE.url}/about/#gary-crossey`, name: SITE.author, url: `${SITE.url}/about/` },
+  publisher: { '@type': 'Organization', '@id': 'https://irishguydesign.studio/#business', name: SITE.studioName, url: SITE.studioUrl },
   sameAs: PLATFORMS.map((p) => p.url),
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    series,
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
 };
 ---
 
@@ -63,6 +94,16 @@ const schema = {
     <p style="margin-top:1rem;">
       <a href="/episodes/">All episodes, Seasons 1–3 →</a>
     </p>
+  </section>
+
+  <section class="season-block prose">
+    <span class="field">Questions // AEO podcasts</span>
+    {faqs.map((f) => (
+      <>
+        <h2>{f.q}</h2>
+        <p>{f.a}</p>
+      </>
+    ))}
   </section>
 
   <section class="cta-strip">
