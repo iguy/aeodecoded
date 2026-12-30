@@ -1,11 +1,22 @@
 # WordPress → Edge redirects. Active on cutover.
 # Verify slugs against the live site before pointing DNS.
 
-/aeo-fundamentals/episode-2-2-advanced-schema-stacks-and-harmonization/ /episodes/ 301
-/aeo-fundamentals/episode-2-3-conversation-patterns-and-follow-up-funnels/ /episodes/ 301
-/aeo-fundamentals/episode-2-4-rag-aware-content-patterns/ /episodes/ 301
-/aeo-fundamentals/episode-2-5-multimodal-evidence-design-for-llms-aeo-decoded/ /episodes/ 301
-/aeo-fundamentals/episode-2-7-script-resilience-engineering-for-aeo/ /episodes/ 301
+/aeo-fundamentals/episode-2-2-advanced-schema-stacks-and-harmonization/ /episodes/2-2-advanced-schema-stacks/ 301
+/aeo-fundamentals/episode-2-3-conversation-patterns-and-follow-up-funnels/ /episodes/2-3-conversation-patterns-map-follow-up-questions-to-win-ai/ 301
+/aeo-fundamentals/episode-2-4-rag-aware-content-patterns/ /episodes/2-4-rag-aware-content-patterns/ 301
+/aeo-fundamentals/episode-2-5-multimodal-evidence-design-for-llms-aeo-decoded/ /episodes/2-5-multimodal-evidence-design-for-llms/ 301
+/aeo-fundamentals/episode-2-7-script-resilience-engineering-for-aeo/ /episodes/2-7-resilience-engineering-for-aeo/ 301
+
+# Season 1 WordPress posts → matching episode pages
+/aeo-fundamentals/from-seo-to-aeo-why-your-content-needs-to-speak-ai/ /episodes/1-1-from-seo-to-aeo-why-your-content-needs-to-speak-ai/ 301
+/aeo-fundamentals/episode-2-question-based-content/ /episodes/1-2-question-based-content-the-secret-sauce-of-aeo/ 301
+/aeo-fundamentals/episode-1-3-structured-data-making-your-content-ai-friendly/ /episodes/1-3-structured-data-making-your-content-ai-friendly/ 301
+/aeo-fundamentals/episode-1-4-entity-optimization-becoming-a-subject-authority/ /episodes/1-4-entity-optimization-becoming-a-subject-authority/ 301
+/aeo-fundamentals/episode-1-5-context-and-intent-understanding-what-users-really-want/ /episodes/1-5-context-and-intent-understanding-what-users-really-want/ 301
+/aeo-fundamentals/episode-6-conversation-design-creating-content-for-dialogue-not-just-display/ /episodes/1-6-conversation-design-creating-content-for-dialogue-not-ju/ 301
+/aeo-fundamentals/episode-1-8-aeo-analytics-measuring-success-in-the-age-of-ai-search/ /episodes/1-8-aeo-analytics-measuring-success-in-the-age-of-ai-search/ 301
+/aeo-fundamentals/episode-1-9-the-faq-formula-structuring-content-for-maximum-ai-visibility/ /episodes/1-9-the-faq-formula-structuring-content-for-maximum-ai-visib/ 301
+/aeo-fundamentals/episode-1-10-measuring-aeo-success-beyond-traditional-metrics/ /episodes/1-8-aeo-analytics-measuring-success-in-the-age-of-ai-search/ 301
 
 # Old Season 3 WordPress URL → Season 3 page
 /podcast-episodes-and-show-notes/episode-3-1-building-your-aeo-tech-stack/ /season-3/ 301
@@ -15,6 +26,8 @@
 /sitemap.xml /sitemap-index.xml 301
 
 # Old pages
+/home / 301
+/home/ / 301
 /contact/ /about/ 301
 /blog/ /episodes/ 301
 /aeo-decoded-resources/ / 301
